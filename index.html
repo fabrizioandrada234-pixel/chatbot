@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Educación Secundaria en Tecnologías</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
+        #chat-container { width: 100%; max-width: 450px; background: white; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; }
+        #header { background: #2c3e50; color: white; padding: 15px; text-align: center; font-weight: bold; }
+        #chat-window { height: 350px; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; background: #ffffff; }
+        .msg { max-width: 80%; padding: 10px 14px; border-radius: 15px; font-size: 14px; line-height: 1.5; }
+        .bot { background: #e9ecef; align-self: flex-start; color: #333; border-bottom-left-radius: 2px; }
+        .user { background: #007bff; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        #input-area { display: flex; padding: 15px; border-top: 1px solid #eee; }
+        input { flex-grow: 1; border: 1px solid #ddd; padding: 10px; border-radius: 20px; outline: none; padding-left: 15px; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; margin-left: 10px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="header">Asistente: Ed. Secundaria en Tecnologías</div>
+    <div id="chat-window">
+        <div class="msg bot">¡Hola! Soy tu asistente virtual. Puedo darte el horario de cursada o responder dudas sobre la materia.</div>
+    </div>
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Escribe tu pregunta aquí..." onkeypress="if(event.key === 'Enter') sendMessage()">
+        <button onclick="sendMessage()">Enviar</button>
+    </div>
+</div>
+
+<script>
+    // ESTA ES LA SECCIÓN QUE ACTUALIZAMOS
+    const knowledge = {
+        "cursa": "La asignatura se cursa los **martes de 19:00 a 21:00 hs**.",
+        "dias": "Las clases son los **martes de 19:00 a 21:00 hs**.",
+        "día": "Se cursa los **martes de 19:00 a 21:00 hs**.",
+        "horario": "El horario de cursada es los **martes de 19:00 a 21:00 hs**.",
+        "cuándo": "Nos encontramos los **martes a las 19:00 hs**.",
+        "robotica": "La robótica estudia el diseño y construcción de máquinas capaces de realizar tareas automatizadas mediante sensores y actuadores.",
+        "ciudadania digital": "Se refiere al uso responsable, ético y seguro de las tecnologías de la información.",
+        "algoritmo": "Un algoritmo es una serie de pasos ordenados para resolver un problema o ejecutar una tarea.",
+        "proceso tecnico": "Es el conjunto de acciones y técnicas secuenciales para crear un producto o servicio.",
+        "hola": "¡Hola! ¿En qué puedo ayudarte hoy?",
+        "gracias": "¡De nada! Si tienes más dudas, aquí estaré."
+    };
+
+    function sendMessage() {
+        const input = document.getElementById("user-input");
+        const chatWindow = document.getElementById("chat-window");
+        let text = input.value.toLowerCase().trim();
+
+        if (text === "") return;
+
+        // Mostrar mensaje del usuario
+        chatWindow.innerHTML += `<div class="msg user">${input.value}</div>`;
+        const userText = text; // Guardamos para la lógica
+        input.value = "";
+
+        // Hacer scroll automático
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        // Respuesta del bot
+        setTimeout(() => {
+            let response = "No estoy seguro de la respuesta. Prueba preguntando por el 'horario', 'robótica' o 'algoritmos'.";
+            
+            // Buscar coincidencia en la base de datos
+            for (let key in knowledge) {
+                if (userText.includes(key)) {
+                    response = knowledge[key];
+                    break;
+                }
+            }
+
+            chatWindow.innerHTML += `<div class="msg bot">${response}</div>`;
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
