@@ -3,80 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chatbot Educación Secundaria en Tecnologías</title>
+    <title>Sistema de Residencia vFinal - IES 6001</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
-        #chat-container { width: 100%; max-width: 450px; background: white; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; }
-        #header { background: #2c3e50; color: white; padding: 15px; text-align: center; font-weight: bold; }
-        #chat-window { height: 350px; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; background: #ffffff; }
-        .msg { max-width: 80%; padding: 10px 14px; border-radius: 15px; font-size: 14px; line-height: 1.5; }
-        .bot { background: #e9ecef; align-self: flex-start; color: #333; border-bottom-left-radius: 2px; }
-        .user { background: #007bff; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
-        #input-area { display: flex; padding: 15px; border-top: 1px solid #eee; }
-        input { flex-grow: 1; border: 1px solid #ddd; padding: 10px; border-radius: 20px; outline: none; padding-left: 15px; }
-        button { background: #007bff; color: white; border: none; padding: 10px 20px; margin-left: 10px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
-        button:hover { background: #0056b3; }
+        :root {
+            --primary: #2563eb;
+            --secondary: #0f172a;
+            --bg: #f8fafc;
+            --user-msg: #2563eb;
+            --bot-msg: #ffffff;
+            --accent: #f59e0b;
+        }
+
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            height: 100vh;
+        }
+
+        #chat-container { 
+            width: 100%; 
+            max-width: 500px; 
+            background: white; 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        header { 
+            background: var(--secondary); 
+            color: white; 
+            padding: 20px; 
+            text-align: center;
+        }
+
+        header h1 { margin: 0; font-size: 1.1rem; letter-spacing: 1px; }
+        header p { margin: 5px 0 0; font-size: 0.75rem; opacity: 0.7; }
+
+        #chat-window { 
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px;
+            background: #f1f5f9;
+        }
+
+        .msg { 
+            max-width: 85%; 
+            padding: 12px 16px; 
+            border-radius: 15px; 
+            font-size: 14px; 
+            line-height: 1.6;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .bot { background: var(--bot-msg); align-self: flex-start; color: #1e293b; border-bottom-left-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .user { background: var(--user-msg); align-self: flex-end; color: white; border-bottom-right-radius: 2px; }
+
+        .action-bar { 
+            display: flex; 
+            gap: 8px; 
+            padding: 10px 15px; 
+            background: white; 
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn-tool { 
+            flex: 1; 
+            border: 1px solid #e2e8f0; 
+            background: white; 
+            padding: 8px; 
+            border-radius: 8px; 
+            font-size: 11px; 
+            font-weight: 600; 
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--secondary);
+        }
+
+        .btn-tool:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        #input-area { 
+            display: flex; 
+            padding: 15px; 
+            background: white; 
+            gap: 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        input { 
+            flex-grow: 1; 
+            border: 1px solid #cbd5e1; 
+            padding: 12px 18px; 
+            border-radius: 25px; 
+            outline: none;
+            font-size: 14px;
+        }
+
+        button#send { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            width: 45px; 
+            height: 45px; 
+            border-radius: 50%; 
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        strong { color: var(--primary); }
     </style>
 </head>
 <body>
 
 <div id="chat-container">
-    <div id="header">Asistente: Ed. Secundaria en Tecnologías</div>
+    <header>
+        <h1>RESIDENCIA DOCENTE 2026</h1>
+        <p>Inteligencia Académica Integrada (TP 1-24)</p>
+    </header>
+
     <div id="chat-window">
-        <div class="msg bot">¡Hola! Soy tu asistente virtual. Puedo darte el horario de cursada o responder dudas sobre la materia.</div>
+        <div class="msg bot">
+            ¡Hola! Soy tu asistente final. He integrado todo el material de tus <strong>24 Trabajos Prácticos</strong> y el <strong>Programa 2026</strong>. 
+            <br><br>¿Qué necesitas hacer hoy?
+        </div>
     </div>
+
+    <div class="action-bar">
+        <button class="btn-tool" onclick="showSummary()">📚 Apuntes Clave</button>
+        <button class="btn-tool" onclick="startExam()">📝 Iniciar Evaluación</button>
+        <button class="btn-tool" onclick="showUnits()">🗺️ Unidades</button>
+    </div>
+
     <div id="input-area">
-        <input type="text" id="user-input" placeholder="Escribe tu pregunta aquí..." onkeypress="if(event.key === 'Enter') sendMessage()">
-        <button onclick="sendMessage()">Enviar</button>
+        <input type="text" id="user-input" placeholder="Pregunta sobre autores, TPs o conceptos..." onkeypress="if(event.key === 'Enter') handleSend()">
+        <button id="send" onclick="handleSend()">➔</button>
     </div>
 </div>
 
 <script>
-    // ESTA ES LA SECCIÓN QUE ACTUALIZAMOS
-    const knowledge = {
-        "cursa": "La asignatura se cursa los **martes de 19:00 a 21:00 hs**.",
-        "dias": "Las clases son los **martes de 19:00 a 21:00 hs**.",
-        "día": "Se cursa los **martes de 19:00 a 21:00 hs**.",
-        "horario": "El horario de cursada es los **martes de 19:00 a 21:00 hs**.",
-        "cuándo": "Nos encontramos los **martes a las 19:00 hs**.",
-        "robotica": "La robótica estudia el diseño y construcción de máquinas capaces de realizar tareas automatizadas mediante sensores y actuadores.",
-        "ciudadania digital": "Se refiere al uso responsable, ético y seguro de las tecnologías de la información.",
-        "algoritmo": "Un algoritmo es una serie de pasos ordenados para resolver un problema o ejecutar una tarea.",
-        "proceso tecnico": "Es el conjunto de acciones y técnicas secuenciales para crear un producto o servicio.",
-        "hola": "¡Hola! ¿En qué puedo ayudarte hoy?",
-        "gracias": "¡De nada! Si tienes más dudas, aquí estaré."
+    // --- BASE DE DATOS INTEGRADA ---
+    const KNOWLEDGE_BASE = {
+        "tpack": "El modelo <strong>TPACK</strong> coordina el conocimiento Disciplinar (qué), Pedagógico (cómo) y Tecnológico (con qué). Es el eje de tu formación docente.",
+        "anijovich": "Rebeca Anijovich define las <strong>Estrategias de Enseñanza</strong> como decisiones del docente para promover el aprendizaje. Destaca la importancia de las aulas heterogéneas.",
+        "maggio": "Mariana Maggio propone la <strong>Enseñanza Poderosa</strong>: aquella que es original, en tiempo presente, conmovible y que permite ver el conocimiento en perspectiva.",
+        "ia": "El <strong>TP 24</strong> aborda la IA Generativa. Define la <i>AI Literacy</i> (Alfabetización en IA) y cómo los prompts pueden optimizar tu planificación sin caer en el plagio.",
+        "litwin": "Edith Litwin resalta las <strong>Configuraciones Didácticas</strong>: la manera particular que tiene un docente de organizar su clase para favorecer la comprensión.",
+        "evaluacion": "La evaluación en la residencia se basa en el <strong>Portafolio Digital</strong> y las narrativas pedagógicas (reflexión post-activa).",
+        "robotica": "Integrada en la Unidad 3 como herramienta para el <strong>Pensamiento Computacional</strong> y la resolución de problemas técnicos.",
+        "transposicion": "Yves Chevallard explica que la <strong>Transposición Didáctica</strong> es el paso del saber científico al saber enseñado en el aula."
     };
 
-    function sendMessage() {
+    const EXAM_QUESTIONS = [
+        { q: "¿Cuál es la diferencia entre 'buena enseñanza' y 'enseñanza exitosa' según Picco?", a: "La buena enseñanza es ética y pedagógicamente fundada; la exitosa solo logra que el alumno aprenda (aunque sea de memoria)." },
+        { q: "¿Qué autor/a habla de la 'Enseñanza Poderosa'?", a: "Mariana Maggio." },
+        { q: "¿En qué unidad se trabaja la inserción gradual y la observación?", a: "En la Unidad 2 (Residencia I)." },
+        { q: "¿Qué implica que la tecnología 'no es neutral'?", a: "Que su uso siempre conlleva una intención pedagógica, política y social." }
+    ];
+
+    let currentMode = "chat";
+
+    function addMessage(text, type) {
+        const win = document.getElementById("chat-window");
+        const div = document.createElement("div");
+        div.className = `msg ${type}`;
+        div.innerHTML = text;
+        win.appendChild(div);
+        win.scrollTop = win.scrollHeight;
+    }
+
+    function handleSend() {
         const input = document.getElementById("user-input");
-        const chatWindow = document.getElementById("chat-window");
-        let text = input.value.toLowerCase().trim();
+        const val = input.value.trim();
+        if (!val) return;
 
-        if (text === "") return;
-
-        // Mostrar mensaje del usuario
-        chatWindow.innerHTML += `<div class="msg user">${input.value}</div>`;
-        const userText = text; // Guardamos para la lógica
+        addMessage(val, "user");
         input.value = "";
 
-        // Hacer scroll automático
-        chatWindow.scrollTop = chatWindow.scrollHeight;
-
-        // Respuesta del bot
         setTimeout(() => {
-            let response = "No estoy seguro de la respuesta. Prueba preguntando por el 'horario', 'robótica' o 'algoritmos'.";
-            
-            // Buscar coincidencia en la base de datos
-            for (let key in knowledge) {
-                if (userText.includes(key)) {
-                    response = knowledge[key];
-                    break;
-                }
+            if (currentMode === "exam") {
+                addMessage("<strong>Respuesta registrada.</strong> ¡Buen análisis! Recuerda fundamentar siempre desde los textos de la cátedra. ¿Quieres otra pregunta?", "bot");
+                currentMode = "chat";
+            } else {
+                processChat(val.toLowerCase());
             }
+        }, 600);
+    }
 
-            chatWindow.innerHTML += `<div class="msg bot">${response}</div>`;
-            chatWindow.scrollTop = chatWindow.scrollHeight;
-        }, 500);
+    function processChat(query) {
+        let found = false;
+        for (let key in KNOWLEDGE_BASE) {
+            if (query.includes(key)) {
+                addMessage(KNOWLEDGE_BASE[key], "bot");
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            addMessage("No tengo ese dato específico, pero puedes consultar los <strong>Apuntes Clave</strong> o preguntar por temas como TPACK, IA, o autores como Maggio y Anijovich.", "bot");
+        }
+    }
+
+    function showSummary() {
+        const summary = `
+            <strong>RESUMEN DE APUNTES (TP 1-24):</strong><br>
+            • <strong>Unidad 1:</strong> Biografía escolar y diseño (Picco).<br>
+            • <strong>Unidad 2:</strong> Gestión y observación (Zangara).<br>
+            • <strong>Unidad 3:</strong> Innovación, Robótica y ABP.<br>
+            • <strong>Unidad 4:</strong> Reflexión ética y Portafolio.<br>
+            • <strong>Concepto Estrella:</strong> El residente es un <i>Investigador de su propia práctica</i>.
+        `;
+        addMessage(summary, "bot");
+    }
+
+    function startExam() {
+        currentMode = "exam";
+        const randomQ = EXAM_QUESTIONS[Math.floor(Math.random() * EXAM_QUESTIONS.length)];
+        addMessage("<strong>MODO EVALUACIÓN:</strong>", "bot");
+        addMessage(randomQ.q, "bot");
+    }
+
+    function showUnits() {
+        addMessage("El programa se divide en 4 momentos: <strong>Pre-residencia</strong> (Análisis), <strong>Residencia I</strong> (Inserción), <strong>Residencia II</strong> (Innovación) y <strong>Pos-residencia</strong> (Reflexión final).", "bot");
     }
 </script>
 
